@@ -17,6 +17,9 @@ def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Verify the round-trip: what the judge will read must be exactly the line.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        assert f.read() == LINE, "entry.txt content differs from LINE"
     print(f"Wrote {len(LINE)} characters to /output/entry.txt")
 
 if __name__ == "__main__":
